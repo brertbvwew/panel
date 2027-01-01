@@ -1,0 +1,139 @@
+/* Obsidian Violet OLED Terminal Design */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+#terminal-body {
+    background: #040407;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#terminal {
+    font-family: 'JetBrains Mono', 'Source Code Pro', monospace;
+    color: #e4e2f2;
+    background: #040407;
+    border: 1px solid #1e1c2b;
+    border-bottom: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 14px 16px 6px;
+    box-sizing: border-box;
+    height: 500px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 12px 12px 0 0;
+    scrollbar-width: thin;
+    scrollbar-color: #2c2940 #040407;
+}
+
+#terminal::-webkit-scrollbar {
+    width: 8px;
+}
+
+#terminal::-webkit-scrollbar-track {
+    background: #040407;
+}
+
+#terminal::-webkit-scrollbar-thumb {
+    background-color: #262338;
+    border-radius: 999px;
+    border: 2px solid #040407;
+}
+
+#terminal > .cmd {
+    padding: 1px 0;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+#terminal_input {
+    width: 100%;
+    background: #0b0a12;
+    border: 1px solid #1e1c2b;
+    border-top: 1px solid #1b1929;
+    border-radius: 0 0 12px 12px;
+    padding: 8px 16px !important;
+    box-sizing: border-box;
+}
+
+.terminal_input--input,
+.terminal_input--prompt {
+    font-family: 'JetBrains Mono', 'Source Code Pro', monospace;
+    margin-bottom: 0;
+    border: 0 !important;
+    background: transparent !important;
+    color: #f3f2fa;
+    font-size: 12.5px;
+    padding: 2px 0 !important;
+}
+
+.terminal_input--prompt {
+    color: #a78bfa;
+}
+
+.terminal_input--input {
+    margin-left: 6px;
+    line-height: 1.3;
+    outline: none !important;
+}
+
+.terminal-notify {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(19, 18, 28, 0.92);
+    border: 1px solid rgba(124, 92, 255, 0.38);
+    color: #f3f2fa;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.terminal-notify:hover {
+    background: #1d1a2e;
+    border-color: #7c5cff;
+    box-shadow: 0 0 14px rgba(124, 92, 255, 0.25);
+}
+
+/* ANSI Colors tuned for Obsidian Violet contrast */
+.ansi-black-fg         { color: #524d6b; }
+.ansi-red-fg           { color: #f87171; }
+.ansi-green-fg         { color: #34d399; }
+.ansi-yellow-fg        { color: #fbbf24; }
+.ansi-blue-fg          { color: #818cf8; }
+.ansi-magenta-fg       { color: #a78bfa; }
+.ansi-cyan-fg          { color: #38bdf8; }
+.ansi-white-fg         { color: #e4e2f2; }
+
+.ansi-bright-black-fg   { color: #6e6a87; }
+.ansi-bright-red-fg     { color: #ef4444; }
+.ansi-bright-green-fg   { color: #10b981; }
+.ansi-bright-yellow-fg  { color: #fde047; }
+.ansi-bright-blue-fg    { color: #7c5cff; }
+.ansi-bright-magenta-fg { color: #c4b5fd; }
+.ansi-bright-cyan-fg    { color: #67e8f9; }
+.ansi-bright-white-fg   { color: #ffffff; }
+
+.ansi-black-bg         { background: #040407; }
+.ansi-red-bg           { background: #991b1b; }
+.ansi-green-bg         { background: #065f46; }
+.ansi-yellow-bg        { background: #92400e; }
+.ansi-blue-bg          { background: #3730a3; }
+.ansi-magenta-bg       { background: #5b21b6; }
+.ansi-cyan-bg          { background: #155e75; }
+.ansi-white-bg         { background: #e4e2f2; }
+
+.ansi-bright-black-bg   { background: #2c2940; }
+.ansi-bright-red-bg     { background: #dc2626; }
+.ansi-bright-green-bg   { background: #059669; }
+.ansi-bright-yellow-bg  { background: #d97706; }
+.ansi-bright-blue-bg    { background: #6b49ff; }
+.ansi-bright-magenta-bg { background: #7c5cff; }
+.ansi-bright-cyan-bg    { background: #0891b2; }
+.ansi-bright-white-bg   { background: #ffffff; }
